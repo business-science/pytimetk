@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 import pandas as pd
 import pytimetk as tk
@@ -164,3 +165,48 @@ def test_rolling_risk_metrics_supports_tidy_selectors(df):
         metrics=["sharpe_ratio"],
     )
     assert "adjusted_sharpe_ratio_63" in result.columns
+
+
+@pytest.mark.parametrize("engine", ["pandas", "polars"])
+@pytest.mark.parametrize("grouped", [False, True])
+def test_treynor_annualizes_excess_return_linearly(engine, grouped):
+    benchmark_returns = np.tile([-0.01, 0.01], 6)
+    periods = len(benchmark_returns)
+    risk_free_rate = 0.002
+    annualization_factor = 252
+
+    def prices(returns):
+        return 100 * np.exp(np.r_[0.0, np.cumsum(returns)])
+
+    frames = [
+        pd.DataFrame(
+            {
+                "symbol": symbol,
+                "date": pd.date_range("2024-01-01", periods=periods + 1),
+                "close": prices(drift + beta * benchmark_returns),
+                "benchmark": prices(benchmark_returns),
+            }
+        )
+        for symbol, drift, beta in [("A", 0.01, 2.0), ("B", 0.02, 0.5)]
+    ]
+    data = (
+        pd.concat(frames, ignore_index=True).groupby("symbol") if grouped else frames[0]
+    )
+    result = data.augment_rolling_risk_metrics(
+        date_column="date",
+        close_column="close",
+        benchmark_column="benchmark",
+        window=periods,
+        risk_free_rate=risk_free_rate,
+        annualization_factor=annualization_factor,
+        metrics=["treynor_ratio"],
+        engine=engine,
+    )
+    column = f"close_treynor_ratio_{periods}"
+    expected_a = annualization_factor * (0.01 - risk_free_rate) / 2.0
+    if grouped:
+        expected_b = annualization_factor * (0.02 - risk_free_rate) / 0.5
+        actual = result.groupby("symbol").tail(1).set_index("symbol")[column]
+        assert actual.to_dict() == pytest.approx({"A": expected_a, "B": expected_b})
+    else:
+        assert result[column].iloc[-1] == pytest.approx(expected_a)
