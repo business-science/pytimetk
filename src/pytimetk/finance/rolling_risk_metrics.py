@@ -74,7 +74,8 @@ def augment_rolling_risk_metrics(
     window : int, optional
         The rolling window size for calculations (e.g., 252 for annual). Default is 252.
     risk_free_rate : float, optional
-        The assumed risk-free rate (e.g., 0.0 for 0%). Default is 0.0.
+        The risk-free rate per observation period, in the same units as the
+        calculated log returns. Default is 0.0.
     benchmark_column : str, ColumnSelector, or None, optional
         Column containing benchmark returns (e.g., market index) for Treynor
         and Information Ratios. If provided it must resolve to one column.
@@ -109,7 +110,8 @@ def augment_rolling_risk_metrics(
 
     - Sharpe Ratio: Excess return over risk-free rate divided by volatility
     - Sortino Ratio: Excess return over risk-free rate divided by downside deviation
-    - Treynor Ratio: Excess return over risk-free rate divided by beta (requires benchmark)
+    - Treynor Ratio: Mean periodic excess log return multiplied by
+      `annualization_factor` and divided by beta (requires benchmark).
     - Information Ratio: Excess return over benchmark divided by tracking error (requires benchmark)
     - Omega Ratio: Ratio of gains to losses above/below a threshold
     - Volatility: Annualized standard deviation of returns
@@ -481,7 +483,7 @@ def _augment_rolling_risk_metrics_pandas(
                 benchmark_variance = mean_benchmark_squared - benchmark_mean.pow(2)
                 beta = covariance / benchmark_variance.replace(0, np.nan)
                 df[f"{col}_treynor_ratio_{w}"] = (
-                    (mean_ret - risk_free_rate) / beta * annualization
+                    (mean_ret - risk_free_rate) / beta * annualization_factor
                 )
 
             if "information_ratio" in metrics:
@@ -806,9 +808,7 @@ def _augment_rolling_risk_metrics_cudf_dataframe(
             beta = cov / bench_var
             beta = beta.where(bench_var != 0, np.nan)
             if "treynor_ratio" in metrics:
-                treynor = ((mean_ret - risk_free_rate) / beta) * np.sqrt(
-                    annualization_factor
-                )
+                treynor = ((mean_ret - risk_free_rate) / beta) * annualization_factor
                 df_sorted[f"{close_column}_treynor_ratio_{w}"] = treynor
             if "information_ratio" in metrics:
                 info = (mean_ret - bench_mean) / diff_std
@@ -1008,7 +1008,7 @@ def _augment_rolling_risk_metrics_polars(
                     .then(
                         (mean_ret - risk_free_rate)
                         / beta
-                        * pl.lit(np.sqrt(annualization_factor))
+                        * pl.lit(annualization_factor)
                     )
                     .otherwise(None)
                     .alias(f"{col}_treynor_ratio_{w}")
