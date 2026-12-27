@@ -71,7 +71,7 @@ def augment_drawdown(
 
         - ``{close_column}_peak``
         - ``{close_column}_drawdown``
-        - ``{close_column}_drawdown_pct``
+        - ``{close_column}_drawdown_pct`` (missing when the running peak is zero)
 
         The return type matches the input backend.
 
@@ -265,7 +265,8 @@ def _augment_drawdown_pandas(
         # Calculate running peak, drawdown, and drawdown percentage
         df[f"{col}_peak"] = df[col].cummax()
         df[f"{col}_drawdown"] = df[col] - df[f"{col}_peak"]
-        df[f"{col}_drawdown_pct"] = df[f"{col}_drawdown"] / df[f"{col}_peak"]
+        peak = df[f"{col}_peak"]
+        df[f"{col}_drawdown_pct"] = df[f"{col}_drawdown"] / peak.where(peak != 0)
 
         return df
 
@@ -276,7 +277,8 @@ def _augment_drawdown_pandas(
 
         df[f"{col}_peak"] = df.groupby(group_names)[col].cummax()
         df[f"{col}_drawdown"] = df[col] - df[f"{col}_peak"]
-        df[f"{col}_drawdown_pct"] = df[f"{col}_drawdown"] / df[f"{col}_peak"]
+        peak = df[f"{col}_peak"]
+        df[f"{col}_drawdown_pct"] = df[f"{col}_drawdown"] / peak.where(peak != 0)
 
         return df
 
@@ -312,9 +314,10 @@ def _augment_drawdown_polars(
             f"{close_column}_drawdown"
         )
     )
+    peak = pl.col(f"{close_column}_peak")
     result = result.with_columns(
         (
-            pl.col(f"{close_column}_drawdown") / pl.col(f"{close_column}_peak")
+            pl.col(f"{close_column}_drawdown") / pl.when(peak != 0).then(peak)
         ).alias(f"{close_column}_drawdown_pct")
     ).sort(row_col)
 

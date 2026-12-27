@@ -128,3 +128,25 @@ def test_drawdown_supports_tidy_selectors(df):
         close_column=contains("clos"),
     )
     assert {"close_peak", "close_drawdown", "close_drawdown_pct"}.issubset(result.columns)
+
+
+@pytest.mark.parametrize("engine", ["pandas", "polars"])
+@pytest.mark.parametrize("grouped", [False, True])
+def test_percentage_drawdown_is_missing_at_zero_peak(engine, grouped):
+    frame = pd.DataFrame(
+        {
+            "symbol": ["A"] * 4 + ["B"] * 4,
+            "date": list(pd.date_range("2025-01-01", periods=4)) * 2,
+            "close": [0.0, -5.0, 10.0, 5.0, 8.0, 6.0, 9.0, 9.0],
+        }
+    )
+    data = frame.groupby("symbol") if grouped else frame.iloc[:4]
+    result = data.augment_drawdown("date", "close", engine=engine)
+    np.testing.assert_allclose(result["close_drawdown"].iloc[:4], [0, -5, 0, -5])
+    np.testing.assert_allclose(
+        result["close_drawdown_pct"].iloc[:4], [np.nan, np.nan, 0, -0.5]
+    )
+    if grouped:
+        np.testing.assert_allclose(
+            result["close_drawdown_pct"].iloc[4:], [0, -0.25, 0, 0]
+        )
