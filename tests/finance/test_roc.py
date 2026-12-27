@@ -302,3 +302,19 @@ def test_roc_polars_groupby_roundtrip(pl_df, df):
             start_index="bad",
             engine="pandas",
         )
+
+
+@pytest.mark.parametrize("engine", ["pandas", "polars"])
+def test_roc_missing_and_zero_denominator(engine):
+    frame = pd.DataFrame(
+        {
+            "date": pd.date_range("2025-01-01", periods=6),
+            "close": [100.0, np.nan, 110.0, 121.0, 0.0, 50.0],
+        }
+    )
+    result = frame.augment_roc(
+        date_column="date", close_column="close", periods=1, engine=engine
+    )
+    np.testing.assert_allclose(
+        result["close_roc_0_1"], [np.nan, np.nan, np.nan, 0.1, -1.0, np.nan]
+    )

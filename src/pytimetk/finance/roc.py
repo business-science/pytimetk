@@ -89,7 +89,7 @@ def augment_roc(
     When ``start_index`` is non-zero the numerator is taken from
     ``Value_{t-start_index}`` instead of the current value. The implementation
     safeguards against division by zero by returning ``NaN`` whenever the
-    denominator is zero.
+    denominator is zero. Missing endpoint prices are not forward-filled.
 
     Examples
     --------
@@ -310,11 +310,9 @@ def _augment_roc_pandas(
 
 
 def _roc_pandas_series(series: pd.Series, period: int, start_index: int) -> pd.Series:
-    if start_index == 0:
-        return series.pct_change(period)
-    numerator = series.shift(start_index)
+    numerator = series if start_index == 0 else series.shift(start_index)
     denominator = series.shift(period)
-    return (numerator / denominator) - 1
+    return (numerator / denominator.where(denominator != 0)) - 1
 
 
 def _augment_roc_polars(
