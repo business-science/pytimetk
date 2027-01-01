@@ -535,7 +535,7 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 <h2 class="doc-section doc-section-notes anchored" data-anchor-id="notes">Notes</h2>
 <p>Rate of change is defined as ::</p>
 <pre><code>ROC = (Value_t - Value_{t-period}) / Value_{t-period}</code></pre>
-<p>When <code>start_index</code> is non-zero the numerator is taken from <code>Value_{t-start_index}</code> instead of the current value. The implementation safeguards against division by zero by returning <code>NaN</code> whenever the denominator is zero.</p>
+<p>With a nonzero <code>start_index</code>, the calculation uses <code>Value_{t-start_index}</code> in place of <code>Value_t</code>. ROC is missing when either endpoint is missing or the denominator is zero. Missing prices between the endpoints do not affect the result.</p>
 </section>
 <section id="examples" class="level2 doc-section doc-section-examples">
 <h2 class="doc-section doc-section-examples anchored" data-anchor-id="examples">Examples</h2>

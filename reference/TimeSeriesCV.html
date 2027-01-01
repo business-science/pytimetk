@@ -119,22 +119,6 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script>
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-<script type="text/javascript">
-window.PlotlyConfig = {MathJaxConfig: 'local'};
-if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
-if (typeof require !== 'undefined') {
-require.undef("plotly");
-requirejs.config({
-    paths: {
-        'plotly': ['https://cdn.plot.ly/plotly-2.35.2.min']
-    }
-});
-require(['plotly'], function(Plotly) {
-    window._Plotly = Plotly;
-});
-}
-</script>
-
 
 
 </head>
@@ -527,7 +511,7 @@ require(['plotly'], function(Plotly) {
 <tr class="odd">
 <td>mode</td>
 <td>ModeType</td>
-<td>The mode to use for cross-validation. Default is ‘backward’.</td>
+<td>The mode to use for cross-validation. Default is ‘backward’. In backward mode, timebasedcv 0.4 includes the final timestamp in the first forecast window. Version 0.3 treats it as an exclusive boundary.</td>
 <td><code>'backward'</code></td>
 </tr>
 <tr class="even">
@@ -605,6 +589,7 @@ require(['plotly'], function(Plotly) {
     gap_ = 0
     stride_ = 5
     window_ = rolling
+    mode_ = backward
 )</code></pre>
 </div>
 </div>
@@ -639,13 +624,13 @@ time
 2023-01-26 03:12:00  0.524507  0.587259
 2023-01-26 04:48:00 -1.494406  0.319400
 ...                       ...       ...
-2023-01-30 09:36:00 -0.299265  0.635371
 2023-01-30 12:00:00 -1.015068  0.740014
 2023-01-30 14:24:00  2.048756  0.636906
 2023-01-30 16:48:00  1.785168  0.340791
 2023-01-30 19:12:00  1.136049 -1.783611
+2023-01-30 21:36:00 -0.920850  0.083621
 
-[65 rows x 2 columns]
+[66 rows x 2 columns]
                             a         b
 time                                   
 2023-01-11 00:00:00  1.002758  1.876845
@@ -654,20 +639,20 @@ time
 2023-01-11 06:00:00 -0.154506 -1.463442
 2023-01-11 08:00:00 -0.695943 -0.590707
 ...                       ...       ...
-2023-01-20 09:36:00  0.366531  0.895185
 2023-01-20 12:00:00 -0.286249 -0.719480
 2023-01-20 14:24:00  0.453966 -1.502503
 2023-01-20 16:48:00 -0.308673 -2.964529
 2023-01-20 19:12:00  0.935547 -0.543496
+2023-01-20 21:36:00 -1.831406  2.420415
 
-[145 rows x 2 columns]
+[146 rows x 2 columns]
                             a         b
 time                                   
-2023-01-20 21:36:00 -1.831406  2.420415
 2023-01-21 00:00:00  0.434884  1.628937
 2023-01-21 02:00:00 -0.559572 -0.970150
 2023-01-21 04:00:00  0.465080 -0.887696
 2023-01-21 06:00:00 -1.560958  1.335784
+2023-01-21 08:00:00 -0.297323 -0.191344
 ...                       ...       ...
 2023-01-25 16:00:00  0.446322  2.549328
 2023-01-25 17:20:00 -0.806599 -0.405269
@@ -675,14 +660,14 @@ time
 2023-01-25 20:00:00  0.713820 -0.310484
 2023-01-25 21:20:00  0.241645 -0.286223
 
-[65 rows x 2 columns]
+[64 rows x 2 columns]
                                       a         b
 time                                             
-2023-01-05 21:36:00.000000000  0.072130  0.835111
 2023-01-06 00:00:00.000000000  0.356871 -0.812941
 2023-01-06 01:15:47.368421052  1.463303 -0.415357
 2023-01-06 02:31:34.736842105 -1.188763 -0.612097
 2023-01-06 03:47:22.105263157 -0.639752 -0.140791
+2023-01-06 05:03:09.473684210 -0.926576  1.065980
 ...                                 ...       ...
 2023-01-15 15:00:00.000000000  0.383394 -2.003522
 2023-01-15 16:30:00.000000000  0.999824  1.604254
@@ -690,7 +675,7 @@ time
 2023-01-15 19:30:00.000000000 -0.125009  0.107880
 2023-01-15 21:00:00.000000000  1.481456  1.309551
 
-[129 rows x 2 columns]
+[128 rows x 2 columns]
                             a         b
 time                                   
 2023-01-15 22:30:00 -0.743588 -1.602260
@@ -699,13 +684,13 @@ time
 2023-01-16 02:40:00 -0.794136 -0.393741
 2023-01-16 04:00:00  0.439637  0.521167
 ...                       ...       ...
-2023-01-20 09:36:00  0.366531  0.895185
 2023-01-20 12:00:00 -0.286249 -0.719480
 2023-01-20 14:24:00  0.453966 -1.502503
 2023-01-20 16:48:00 -0.308673 -2.964529
 2023-01-20 19:12:00  0.935547 -0.543496
+2023-01-20 21:36:00 -1.831406  2.420415
 
-[62 rows x 2 columns]</code></pre>
+[63 rows x 2 columns]</code></pre>
 </div>
 </div>
 <div class="cell" data-execution_count="3">
@@ -714,19 +699,19 @@ time
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>tscv.glimpse(y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Split Number: 1
-Train Shape: (127,), Forecast Shape: (65,)
+Train Shape: (127,), Forecast Shape: (66,)
 Train Period: 2023-01-15 22:30:00 to 2023-01-25 21:20:00
-Forecast Period: 2023-01-25 22:40:00 to 2023-01-30 19:12:00
+Forecast Period: 2023-01-25 22:40:00 to 2023-01-30 21:36:00
 
 Split Number: 2
-Train Shape: (145,), Forecast Shape: (65,)
-Train Period: 2023-01-11 00:00:00 to 2023-01-20 19:12:00
-Forecast Period: 2023-01-20 21:36:00 to 2023-01-25 21:20:00
+Train Shape: (146,), Forecast Shape: (64,)
+Train Period: 2023-01-11 00:00:00 to 2023-01-20 21:36:00
+Forecast Period: 2023-01-21 00:00:00 to 2023-01-25 21:20:00
 
 Split Number: 3
-Train Shape: (129,), Forecast Shape: (62,)
-Train Period: 2023-01-05 21:36:00 to 2023-01-15 21:00:00
-Forecast Period: 2023-01-15 22:30:00 to 2023-01-20 19:12:00
+Train Shape: (128,), Forecast Shape: (63,)
+Train Period: 2023-01-06 00:00:00 to 2023-01-15 21:00:00
+Forecast Period: 2023-01-15 22:30:00 to 2023-01-20 21:36:00
 </code></pre>
 </div>
 </div>
@@ -735,10 +720,19 @@ Forecast Period: 2023-01-15 22:30:00 to 2023-01-20 19:12:00
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>tscv.plot(y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
+        <script>
+        window.PlotlyConfig = {MathJaxConfig: 'local'};
+        if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+        </script>
+        <script type="module">import "https://cdn.plot.ly/plotly-4.4.0.min"</script>
+        
+</div>
+<div class="cell-output cell-output-display">
 
-<div>                            <div id="60a5c9f4-fc23-4e02-803a-c24bbcae43c9" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("60a5c9f4-fc23-4e02-803a-c24bbcae43c9")) {                    Plotly.newPlot(                        "60a5c9f4-fc23-4e02-803a-c24bbcae43c9",                        [{"fill":"toself","fillcolor":"#2c3e50","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 1\u003cbr\u003eTrain Period\u003cbr\u003e2023-01-15 to 2023-01-25","x":["2023-01-15T21:36:00","2023-01-25T21:36:00","2023-01-25T21:36:00","2023-01-15T21:36:00","2023-01-15T21:36:00"],"y":[0.85,0.85,1.15,1.15,0.85],"type":"scatter"},{"fill":"toself","fillcolor":"#e31a1c","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 1\u003cbr\u003eForecast Period\u003cbr\u003e2023-01-25 to 2023-01-30","x":["2023-01-25T21:36:00","2023-01-30T21:36:00","2023-01-30T21:36:00","2023-01-25T21:36:00","2023-01-25T21:36:00"],"y":[0.85,0.85,1.15,1.15,0.85],"type":"scatter"},{"fill":"toself","fillcolor":"#2c3e50","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 2\u003cbr\u003eTrain Period\u003cbr\u003e2023-01-10 to 2023-01-20","x":["2023-01-10T21:36:00","2023-01-20T21:36:00","2023-01-20T21:36:00","2023-01-10T21:36:00","2023-01-10T21:36:00"],"y":[1.85,1.85,2.15,2.15,1.85],"type":"scatter"},{"fill":"toself","fillcolor":"#e31a1c","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 2\u003cbr\u003eForecast Period\u003cbr\u003e2023-01-20 to 2023-01-25","x":["2023-01-20T21:36:00","2023-01-25T21:36:00","2023-01-25T21:36:00","2023-01-20T21:36:00","2023-01-20T21:36:00"],"y":[1.85,1.85,2.15,2.15,1.85],"type":"scatter"},{"fill":"toself","fillcolor":"#2c3e50","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 3\u003cbr\u003eTrain Period\u003cbr\u003e2023-01-05 to 2023-01-15","x":["2023-01-05T21:36:00","2023-01-15T21:36:00","2023-01-15T21:36:00","2023-01-05T21:36:00","2023-01-05T21:36:00"],"y":[2.85,2.85,3.15,3.15,2.85],"type":"scatter"},{"fill":"toself","fillcolor":"#e31a1c","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 3\u003cbr\u003eForecast Period\u003cbr\u003e2023-01-15 to 2023-01-20","x":["2023-01-15T21:36:00","2023-01-20T21:36:00","2023-01-20T21:36:00","2023-01-15T21:36:00","2023-01-15T21:36:00"],"y":[2.85,2.85,3.15,3.15,2.85],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"tickfont":{"size":8.8},"title":{"text":""},"type":"date","showgrid":true},"yaxis":{"tickfont":{"size":8.8},"title":{"text":"Fold"},"tickmode":"array","tickvals":[1,2,3],"ticktext":["Fold 1","Fold 2","Fold 3"],"range":[0.5,3.5],"autorange":"reversed","showgrid":false},"font":{"size":11},"title":{"text":"Time Series Cross-Validation Plot","font":{"size":13.2}},"margin":{"l":10,"r":10,"t":40,"b":40},"autosize":true,"showlegend":false},                        {"responsive": true}                    ).then(function(){
+<div style="height:525px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.4.0.min.js" integrity="sha256-SykJdFShghKpPIB5RvR1cUu8GMVMraiuBiWJFWMwAT8=" crossorigin="anonymous"></script>                <div id="b727dbf9-0a85-4f53-b23f-19ffa62b5f1c" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("b727dbf9-0a85-4f53-b23f-19ffa62b5f1c")) {                    Plotly.newPlot(                        "b727dbf9-0a85-4f53-b23f-19ffa62b5f1c",                        [{"fill":"toself","fillcolor":"#2c3e50","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 1\u003cbr\u003eTrain Period\u003cbr\u003e2023-01-15 to 2023-01-25","x":["2023-01-15T21:36:00.000001","2023-01-25T21:36:00.000001","2023-01-25T21:36:00.000001","2023-01-15T21:36:00.000001","2023-01-15T21:36:00.000001"],"y":[0.85,0.85,1.15,1.15,0.85],"type":"scatter"},{"fill":"toself","fillcolor":"#e31a1c","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 1\u003cbr\u003eForecast Period\u003cbr\u003e2023-01-25 to 2023-01-30","x":["2023-01-25T21:36:00.000001","2023-01-30T21:36:00.000001","2023-01-30T21:36:00.000001","2023-01-25T21:36:00.000001","2023-01-25T21:36:00.000001"],"y":[0.85,0.85,1.15,1.15,0.85],"type":"scatter"},{"fill":"toself","fillcolor":"#2c3e50","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 2\u003cbr\u003eTrain Period\u003cbr\u003e2023-01-10 to 2023-01-20","x":["2023-01-10T21:36:00.000001","2023-01-20T21:36:00.000001","2023-01-20T21:36:00.000001","2023-01-10T21:36:00.000001","2023-01-10T21:36:00.000001"],"y":[1.85,1.85,2.15,2.15,1.85],"type":"scatter"},{"fill":"toself","fillcolor":"#e31a1c","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 2\u003cbr\u003eForecast Period\u003cbr\u003e2023-01-20 to 2023-01-25","x":["2023-01-20T21:36:00.000001","2023-01-25T21:36:00.000001","2023-01-25T21:36:00.000001","2023-01-20T21:36:00.000001","2023-01-20T21:36:00.000001"],"y":[1.85,1.85,2.15,2.15,1.85],"type":"scatter"},{"fill":"toself","fillcolor":"#2c3e50","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 3\u003cbr\u003eTrain Period\u003cbr\u003e2023-01-05 to 2023-01-15","x":["2023-01-05T21:36:00.000001","2023-01-15T21:36:00.000001","2023-01-15T21:36:00.000001","2023-01-05T21:36:00.000001","2023-01-05T21:36:00.000001"],"y":[2.85,2.85,3.15,3.15,2.85],"type":"scatter"},{"fill":"toself","fillcolor":"#e31a1c","hoverinfo":"text","hoverlabel":{"font":{"size":8.8}},"line":{"width":0},"mode":"lines","showlegend":false,"text":"Fold 3\u003cbr\u003eForecast Period\u003cbr\u003e2023-01-15 to 2023-01-20","x":["2023-01-15T21:36:00.000001","2023-01-20T21:36:00.000001","2023-01-20T21:36:00.000001","2023-01-15T21:36:00.000001","2023-01-15T21:36:00.000001"],"y":[2.85,2.85,3.15,3.15,2.85],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"quiver":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"quiver"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternarygl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternarygl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","map":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"tickfont":{"size":8.8},"title":{"text":""},"type":"date","showgrid":true},"yaxis":{"tickfont":{"size":8.8},"title":{"text":"Fold"},"tickmode":"array","tickvals":[1,2,3],"ticktext":["Fold 1","Fold 2","Fold 3"],"range":[0.5,3.5],"autorange":"reversed","showgrid":false},"font":{"size":11},"title":{"text":"Time Series Cross-Validation Plot","font":{"size":13.2}},"margin":{"l":10,"r":10,"t":40,"b":40},"autosize":true,"showlegend":false},                        {"responsive": true}                    ).then(function(){
                             
-var gd = document.getElementById('60a5c9f4-fc23-4e02-803a-c24bbcae43c9');
+var gd = document.getElementById('b727dbf9-0a85-4f53-b23f-19ffa62b5f1c');
 var x = new MutationObserver(function (mutations, observer) {{
         var display = window.getComputedStyle(gd).display;
         if (!display || display === 'none') {{
@@ -760,7 +754,7 @@ if (outputEl) {{
     x.observe(outputEl, {childList: true});
 }}
 
-                        })                };                });            </script>        </div>
+                        })                };            </script>        </div>
 </div>
 </div>
 </section>
@@ -920,8 +914,8 @@ if (outputEl) {{
 <table class="table">
 <colgroup>
 <col style="width: 7%">
-<col style="width: 11%">
-<col style="width: 76%">
+<col style="width: 10%">
+<col style="width: 77%">
 <col style="width: 4%">
 </colgroup>
 <thead>
@@ -941,19 +935,19 @@ if (outputEl) {{
 </tr>
 <tr class="even">
 <td>time_series</td>
-<td>SeriesLike[DateTimeLike]</td>
+<td>Optional[TimeSeries]</td>
 <td>The time series used to create boolean masks for splits. If not provided, the method will try to use the index of the first array (if it is a DataFrame or Series) as the time series.</td>
 <td><code>None</code></td>
 </tr>
 <tr class="odd">
 <td>start_dt</td>
-<td>NullableDatetime</td>
+<td>Optional[date]</td>
 <td>The start of the time period. If provided, it is used in place of <code>time_series.min()</code>.</td>
 <td><code>None</code></td>
 </tr>
 <tr class="even">
 <td>end_dt</td>
-<td>NullableDatetime</td>
+<td>Optional[date]</td>
 <td>The end of the time period. If provided, it is used in place of <code>time_series.max()</code>.</td>
 <td><code>None</code></td>
 </tr>

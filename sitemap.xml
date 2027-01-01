@@ -2,498 +2,498 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/ts_features.html</loc>
-    <lastmod>2026-09-25T21:03:05.753Z</lastmod>
+    <lastmod>2027-01-01T13:27:55.993Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/floor_date.html</loc>
-    <lastmod>2026-09-25T21:03:03.934Z</lastmod>
+    <lastmod>2027-01-01T13:27:53.484Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/ts_summary.html</loc>
-    <lastmod>2026-09-25T21:03:02.509Z</lastmod>
+    <lastmod>2027-01-01T13:27:52.116Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/timeseries_unit_frequency_table.html</loc>
-    <lastmod>2026-09-25T21:03:00.760Z</lastmod>
+    <lastmod>2027-01-01T13:27:50.421Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/transform_columns.html</loc>
-    <lastmod>2026-09-25T21:02:59.656Z</lastmod>
+    <lastmod>2027-01-01T13:27:49.214Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_timeseries_signature.html</loc>
-    <lastmod>2026-09-25T21:02:58.572Z</lastmod>
+    <lastmod>2027-01-01T13:27:48.095Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_anomalies.html</loc>
-    <lastmod>2026-09-25T21:02:57.012Z</lastmod>
+    <lastmod>2027-01-01T13:27:46.444Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_ewm.html</loc>
-    <lastmod>2026-09-25T21:02:55.328Z</lastmod>
+    <lastmod>2027-01-01T13:27:44.754Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/make_weekend_sequence.html</loc>
-    <lastmod>2026-09-25T21:02:54.292Z</lastmod>
+    <lastmod>2027-01-01T13:27:43.786Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/make_future_timeseries.html</loc>
-    <lastmod>2026-09-25T21:02:53.303Z</lastmod>
+    <lastmod>2027-01-01T13:27:42.848Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/FeatureSetMetadata.html</loc>
-    <lastmod>2026-09-25T21:02:52.434Z</lastmod>
+    <lastmod>2027-01-01T13:27:42.008Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_roc.html</loc>
-    <lastmod>2026-09-25T21:02:51.820Z</lastmod>
+    <lastmod>2027-01-01T13:27:41.356Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/load_dataset.html</loc>
-    <lastmod>2026-09-25T21:02:50.875Z</lastmod>
+    <lastmod>2027-01-01T13:27:33.653Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/binarize.html</loc>
-    <lastmod>2026-09-25T21:02:50.010Z</lastmod>
+    <lastmod>2027-01-01T13:27:32.822Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_leads.html</loc>
-    <lastmod>2026-09-25T21:02:48.802Z</lastmod>
+    <lastmod>2027-01-01T13:27:31.688Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_rsi.html</loc>
-    <lastmod>2026-09-25T21:02:47.714Z</lastmod>
+    <lastmod>2027-01-01T13:27:30.714Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/theme_timetk.html</loc>
-    <lastmod>2026-09-25T21:02:46.737Z</lastmod>
+    <lastmod>2027-01-01T13:27:29.834Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/flatten_multiindex_column_names.html</loc>
-    <lastmod>2026-09-25T21:02:45.782Z</lastmod>
+    <lastmod>2027-01-01T13:27:28.999Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/make_weekday_sequence.html</loc>
-    <lastmod>2026-09-25T21:02:44.650Z</lastmod>
+    <lastmod>2027-01-01T13:27:22.182Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_frequency.html</loc>
-    <lastmod>2026-09-25T21:02:43.586Z</lastmod>
+    <lastmod>2027-01-01T13:27:21.277Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/FeatureStoreAccessor.html</loc>
-    <lastmod>2026-09-25T21:02:42.545Z</lastmod>
+    <lastmod>2027-01-01T13:27:20.432Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/future_frame.html</loc>
-    <lastmod>2026-09-25T21:02:41.549Z</lastmod>
+    <lastmod>2027-01-01T13:27:19.526Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_trend_frequency.html</loc>
-    <lastmod>2026-09-25T21:02:39.807Z</lastmod>
+    <lastmod>2027-01-01T13:27:18.000Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_adx.html</loc>
-    <lastmod>2026-09-25T21:02:38.837Z</lastmod>
+    <lastmod>2027-01-01T13:27:17.108Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/TimeSeriesCVSplitter.html</loc>
-    <lastmod>2026-09-25T21:02:37.661Z</lastmod>
+    <lastmod>2027-01-01T13:27:16.032Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_expanding_apply.html</loc>
-    <lastmod>2026-09-25T21:02:36.490Z</lastmod>
+    <lastmod>2027-01-01T13:27:14.944Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/parallel_apply.html</loc>
-    <lastmod>2026-09-25T21:02:34.956Z</lastmod>
+    <lastmod>2027-01-01T13:27:13.555Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/summarize_by_time.html</loc>
-    <lastmod>2026-09-25T21:02:33.937Z</lastmod>
+    <lastmod>2027-01-01T13:27:12.605Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_anomalies_decomp.html</loc>
-    <lastmod>2026-09-25T21:02:31.843Z</lastmod>
+    <lastmod>2027-01-01T13:27:10.830Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_rolling_risk_metrics.html</loc>
-    <lastmod>2026-09-25T21:02:30.622Z</lastmod>
+    <lastmod>2027-01-01T13:27:09.698Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/drop_zero_variance.html</loc>
-    <lastmod>2026-09-25T21:02:29.551Z</lastmod>
+    <lastmod>2027-01-01T13:27:01.340Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/index.html</loc>
-    <lastmod>2026-09-25T21:02:28.408Z</lastmod>
+    <lastmod>2027-01-01T13:27:00.285Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_pandas_frequency.html</loc>
-    <lastmod>2026-09-25T21:02:27.104Z</lastmod>
+    <lastmod>2027-01-01T13:26:58.993Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/FeatureSetResult.html</loc>
-    <lastmod>2026-09-25T21:02:26.303Z</lastmod>
+    <lastmod>2027-01-01T13:26:58.202Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/glimpse.html</loc>
-    <lastmod>2026-09-25T21:02:25.557Z</lastmod>
+    <lastmod>2027-01-01T13:26:57.482Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/resolve_lag_sequence.html</loc>
-    <lastmod>2026-09-25T21:02:24.578Z</lastmod>
+    <lastmod>2027-01-01T13:26:56.554Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_date_summary.html</loc>
-    <lastmod>2026-09-25T21:02:23.621Z</lastmod>
+    <lastmod>2027-01-01T13:26:55.616Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_hurst_exponent.html</loc>
-    <lastmod>2026-09-25T21:02:22.719Z</lastmod>
+    <lastmod>2027-01-01T13:26:47.610Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_acf_diagnostics.html</loc>
-    <lastmod>2026-09-25T21:02:21.678Z</lastmod>
+    <lastmod>2027-01-01T13:26:38.740Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_available_datasets.html</loc>
-    <lastmod>2026-09-25T21:02:20.567Z</lastmod>
+    <lastmod>2027-01-01T13:26:37.712Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_anomaly_decomp.html</loc>
-    <lastmod>2026-09-25T21:02:19.660Z</lastmod>
+    <lastmod>2027-01-01T13:26:36.865Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_time_series_boxplot.html</loc>
-    <lastmod>2026-09-25T21:02:18.415Z</lastmod>
+    <lastmod>2027-01-01T13:26:35.579Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_cmo.html</loc>
-    <lastmod>2026-09-25T21:02:17.163Z</lastmod>
+    <lastmod>2027-01-01T13:26:34.293Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/pad_by_time.html</loc>
-    <lastmod>2026-09-25T21:02:15.972Z</lastmod>
+    <lastmod>2027-01-01T13:26:33.189Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/time_scale_template.html</loc>
-    <lastmod>2026-09-25T21:02:14.301Z</lastmod>
+    <lastmod>2027-01-01T13:26:31.572Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/ceil_date.html</loc>
-    <lastmod>2026-09-25T21:02:13.205Z</lastmod>
+    <lastmod>2027-01-01T13:26:30.511Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/FeatureStore.html</loc>
-    <lastmod>2026-09-25T21:02:12.052Z</lastmod>
+    <lastmod>2027-01-01T13:26:29.445Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_drawdown.html</loc>
-    <lastmod>2026-09-25T21:02:11.146Z</lastmod>
+    <lastmod>2027-01-01T13:26:28.567Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_timeseries.html</loc>
-    <lastmod>2026-09-25T21:02:10.080Z</lastmod>
+    <lastmod>2027-01-01T13:26:20.764Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_ewma_volatility.html</loc>
-    <lastmod>2026-09-25T21:02:08.302Z</lastmod>
+    <lastmod>2027-01-01T13:26:18.861Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/performance/01_speed_comparisons.html</loc>
-    <lastmod>2026-09-25T21:02:02.873Z</lastmod>
+    <lastmod>2027-01-01T13:26:14.814Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/tutorials/02_finance.html</loc>
-    <lastmod>2026-09-25T21:02:01.558Z</lastmod>
+    <lastmod>2027-01-01T13:26:13.635Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/tutorials/03_demand_forecasting.html</loc>
-    <lastmod>2026-09-25T21:01:55.204Z</lastmod>
+    <lastmod>2027-01-01T13:26:07.865Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/tutorials/06_correlationfunnel.html</loc>
-    <lastmod>2026-09-25T21:01:52.246Z</lastmod>
+    <lastmod>2027-01-01T13:26:05.217Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/production/03_ray_parallelism.html</loc>
-    <lastmod>2026-09-25T21:01:49.867Z</lastmod>
+    <lastmod>2027-01-01T13:26:03.038Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/guides/08_selectors_dates.html</loc>
-    <lastmod>2026-09-25T21:01:49.008Z</lastmod>
+    <lastmod>2027-01-01T13:26:02.228Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/guides/07_polars.html</loc>
-    <lastmod>2026-09-25T21:01:47.178Z</lastmod>
+    <lastmod>2027-01-01T13:26:00.567Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/guides/01_visualization.html</loc>
-    <lastmod>2026-09-25T21:01:44.613Z</lastmod>
+    <lastmod>2027-01-01T13:25:58.316Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/guides/02_timetk_concepts.html</loc>
-    <lastmod>2026-09-25T21:01:43.022Z</lastmod>
+    <lastmod>2027-01-01T13:25:56.892Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/getting-started/02_quick_start.html</loc>
-    <lastmod>2026-09-25T21:01:40.163Z</lastmod>
+    <lastmod>2027-01-01T13:25:54.309Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/index.html</loc>
-    <lastmod>2026-09-25T21:01:39.044Z</lastmod>
+    <lastmod>2027-01-01T13:25:53.307Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/contributing.html</loc>
-    <lastmod>2026-09-25T21:01:37.909Z</lastmod>
+    <lastmod>2027-01-01T13:25:52.286Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/sorting_review.html</loc>
-    <lastmod>2026-09-25T21:01:38.338Z</lastmod>
+    <lastmod>2027-01-01T13:25:52.668Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/getting-started/01_installation.html</loc>
-    <lastmod>2026-09-25T21:01:39.505Z</lastmod>
+    <lastmod>2027-01-01T13:25:53.713Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/guides/03_pandas_frequency.html</loc>
-    <lastmod>2026-09-25T21:01:40.759Z</lastmod>
+    <lastmod>2027-01-01T13:25:54.871Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/guides/06_anomalize.html</loc>
-    <lastmod>2026-09-25T21:01:43.685Z</lastmod>
+    <lastmod>2027-01-01T13:25:57.479Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/guides/05_augmenting.html</loc>
-    <lastmod>2026-09-25T21:01:46.548Z</lastmod>
+    <lastmod>2027-01-01T13:26:00.024Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/guides/04_wrangling.html</loc>
-    <lastmod>2026-09-25T21:01:48.338Z</lastmod>
+    <lastmod>2027-01-01T13:26:01.613Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/production/02_gpu_acceleration.html</loc>
-    <lastmod>2026-09-25T21:01:49.394Z</lastmod>
+    <lastmod>2027-01-01T13:26:02.606Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/production/01_feature_store.html</loc>
-    <lastmod>2026-09-25T21:01:50.457Z</lastmod>
+    <lastmod>2027-01-01T13:26:03.572Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/tutorials/04_anomaly_detection.html</loc>
-    <lastmod>2026-09-25T21:01:51.639Z</lastmod>
+    <lastmod>2027-01-01T13:26:04.659Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/tutorials/05_clustering.html</loc>
-    <lastmod>2026-09-25T21:01:53.254Z</lastmod>
+    <lastmod>2027-01-01T13:26:06.117Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/tutorials/01_sales_crm.html</loc>
-    <lastmod>2026-09-25T21:01:57.715Z</lastmod>
+    <lastmod>2027-01-01T13:26:10.068Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/tutorials/07_timeseries_crossvalidation.html</loc>
-    <lastmod>2026-09-25T21:02:02.186Z</lastmod>
+    <lastmod>2027-01-01T13:26:14.198Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/changelog-news.html</loc>
-    <lastmod>2026-09-25T21:02:07.704Z</lastmod>
+    <lastmod>2027-01-01T13:26:18.211Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_rolling.html</loc>
-    <lastmod>2026-09-25T21:02:09.175Z</lastmod>
+    <lastmod>2027-01-01T13:26:19.876Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/theme_plotly_timetk.html</loc>
-    <lastmod>2026-09-25T21:02:10.579Z</lastmod>
+    <lastmod>2027-01-01T13:26:21.265Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_rolling_apply.html</loc>
-    <lastmod>2026-09-25T21:02:11.740Z</lastmod>
+    <lastmod>2027-01-01T13:26:29.153Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_diffs.html</loc>
-    <lastmod>2026-09-25T21:02:12.739Z</lastmod>
+    <lastmod>2027-01-01T13:26:30.068Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_seasonal_diagnostics.html</loc>
-    <lastmod>2026-09-25T21:02:13.788Z</lastmod>
+    <lastmod>2027-01-01T13:26:31.072Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_expanding.html</loc>
-    <lastmod>2026-09-25T21:02:15.042Z</lastmod>
+    <lastmod>2027-01-01T13:26:32.297Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_fip_momentum.html</loc>
-    <lastmod>2026-09-25T21:02:16.577Z</lastmod>
+    <lastmod>2027-01-01T13:26:33.753Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_anomalies_cleaned.html</loc>
-    <lastmod>2026-09-25T21:02:17.779Z</lastmod>
+    <lastmod>2027-01-01T13:26:34.939Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_wavelet.html</loc>
-    <lastmod>2026-09-25T21:02:19.069Z</lastmod>
+    <lastmod>2027-01-01T13:26:36.179Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/resolve_column_selection.html</loc>
-    <lastmod>2026-09-25T21:02:20.132Z</lastmod>
+    <lastmod>2027-01-01T13:26:37.301Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_seasonal_frequency.html</loc>
-    <lastmod>2026-09-25T21:02:21.062Z</lastmod>
+    <lastmod>2027-01-01T13:26:38.159Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/is_holiday.html</loc>
-    <lastmod>2026-09-25T21:02:22.143Z</lastmod>
+    <lastmod>2027-01-01T13:26:39.181Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_correlation_funnel.html</loc>
-    <lastmod>2026-09-25T21:02:23.302Z</lastmod>
+    <lastmod>2027-01-01T13:26:55.274Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/stl_diagnostics.html</loc>
-    <lastmod>2026-09-25T21:02:24.114Z</lastmod>
+    <lastmod>2027-01-01T13:26:56.110Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/seasonal_diagnostics.html</loc>
-    <lastmod>2026-09-25T21:02:25.100Z</lastmod>
+    <lastmod>2027-01-01T13:26:57.040Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/palette_timetk.html</loc>
-    <lastmod>2026-09-25T21:02:26.011Z</lastmod>
+    <lastmod>2027-01-01T13:26:57.927Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_ppo.html</loc>
-    <lastmod>2026-09-25T21:02:26.788Z</lastmod>
+    <lastmod>2027-01-01T13:26:58.667Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_bbands.html</loc>
-    <lastmod>2026-09-25T21:02:27.685Z</lastmod>
+    <lastmod>2027-01-01T13:26:59.583Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/apply_by_time.html</loc>
-    <lastmod>2026-09-25T21:02:29.242Z</lastmod>
+    <lastmod>2027-01-01T13:27:01.044Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/ends_with.html</loc>
-    <lastmod>2026-09-25T21:02:29.986Z</lastmod>
+    <lastmod>2027-01-01T13:27:01.755Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_time_series_regression.html</loc>
-    <lastmod>2026-09-25T21:02:31.190Z</lastmod>
+    <lastmod>2027-01-01T13:27:10.250Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_regime_detection.html</loc>
-    <lastmod>2026-09-25T21:02:32.606Z</lastmod>
+    <lastmod>2027-01-01T13:27:11.528Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/starts_with.html</loc>
-    <lastmod>2026-09-25T21:02:34.372Z</lastmod>
+    <lastmod>2027-01-01T13:27:13.023Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/filter_by_time.html</loc>
-    <lastmod>2026-09-25T21:02:35.833Z</lastmod>
+    <lastmod>2027-01-01T13:27:14.339Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/correlate.html</loc>
-    <lastmod>2026-09-25T21:02:37.164Z</lastmod>
+    <lastmod>2027-01-01T13:27:15.573Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_fourier.html</loc>
-    <lastmod>2026-09-25T21:02:38.345Z</lastmod>
+    <lastmod>2027-01-01T13:27:16.649Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/week_of_month.html</loc>
-    <lastmod>2026-09-25T21:02:39.323Z</lastmod>
+    <lastmod>2027-01-01T13:27:17.561Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/plot_stl_diagnostics.html</loc>
-    <lastmod>2026-09-25T21:02:40.507Z</lastmod>
+    <lastmod>2027-01-01T13:27:18.618Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_pct_change.html</loc>
-    <lastmod>2026-09-25T21:02:42.230Z</lastmod>
+    <lastmod>2027-01-01T13:27:20.160Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_spline.html</loc>
-    <lastmod>2026-09-25T21:02:43.187Z</lastmod>
+    <lastmod>2027-01-01T13:27:20.977Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/acf_diagnostics.html</loc>
-    <lastmod>2026-09-25T21:02:44.128Z</lastmod>
+    <lastmod>2027-01-01T13:27:21.733Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/TimeSeriesCV.html</loc>
-    <lastmod>2026-09-25T21:02:45.314Z</lastmod>
+    <lastmod>2027-01-01T13:27:28.586Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/contains.html</loc>
-    <lastmod>2026-09-25T21:02:46.231Z</lastmod>
+    <lastmod>2027-01-01T13:27:29.393Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/progress_apply.html</loc>
-    <lastmod>2026-09-25T21:02:47.209Z</lastmod>
+    <lastmod>2027-01-01T13:27:30.265Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_hilbert.html</loc>
-    <lastmod>2026-09-25T21:02:48.464Z</lastmod>
+    <lastmod>2027-01-01T13:27:31.371Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_qsmomentum.html</loc>
-    <lastmod>2026-09-25T21:02:49.427Z</lastmod>
+    <lastmod>2027-01-01T13:27:32.290Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_frequency_summary.html</loc>
-    <lastmod>2026-09-25T21:02:50.498Z</lastmod>
+    <lastmod>2027-01-01T13:27:33.297Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/matches.html</loc>
-    <lastmod>2026-09-25T21:02:51.301Z</lastmod>
+    <lastmod>2027-01-01T13:27:34.060Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/feature_store.html</loc>
-    <lastmod>2026-09-25T21:02:52.125Z</lastmod>
+    <lastmod>2027-01-01T13:27:41.634Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_diff_summary.html</loc>
-    <lastmod>2026-09-25T21:02:52.783Z</lastmod>
+    <lastmod>2027-01-01T13:27:42.364Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/parse_human_duration.html</loc>
-    <lastmod>2026-09-25T21:02:53.787Z</lastmod>
+    <lastmod>2027-01-01T13:27:43.299Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_stochastic_oscillator.html</loc>
-    <lastmod>2026-09-25T21:02:54.788Z</lastmod>
+    <lastmod>2027-01-01T13:27:44.253Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_holiday_signature.html</loc>
-    <lastmod>2026-09-25T21:02:56.181Z</lastmod>
+    <lastmod>2027-01-01T13:27:45.628Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_atr.html</loc>
-    <lastmod>2026-09-25T21:02:57.513Z</lastmod>
+    <lastmod>2027-01-01T13:27:47.010Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_macd.html</loc>
-    <lastmod>2026-09-25T21:02:59.322Z</lastmod>
+    <lastmod>2027-01-01T13:27:48.862Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/get_timeseries_signature.html</loc>
-    <lastmod>2026-09-25T21:03:00.218Z</lastmod>
+    <lastmod>2027-01-01T13:27:49.804Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_lags.html</loc>
-    <lastmod>2026-09-25T21:03:01.579Z</lastmod>
+    <lastmod>2027-01-01T13:27:51.228Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/augment_holiday_signature.html</loc>
-    <lastmod>2026-09-25T21:03:03.451Z</lastmod>
+    <lastmod>2027-01-01T13:27:53.000Z</lastmod>
   </url>
   <url>
     <loc>https://business-science.github.io/pytimetk/reference/anomalize.html</loc>
-    <lastmod>2026-09-25T21:03:05.127Z</lastmod>
+    <lastmod>2027-01-01T13:27:54.877Z</lastmod>
   </url>
 </urlset>

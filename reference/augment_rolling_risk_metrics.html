@@ -495,19 +495,19 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 <tr class="odd">
 <td>risk_free_rate</td>
 <td>float</td>
-<td>The assumed risk-free rate (e.g., 0.0 for 0%). Default is 0.0.</td>
+<td>Risk-free log return per observation period. Default is 0.0.</td>
 <td><code>0.0</code></td>
 </tr>
 <tr class="even">
 <td>benchmark_column</td>
 <td>str, ColumnSelector, or None</td>
-<td>Column containing benchmark returns (e.g., market index) for Treynor and Information Ratios. If provided it must resolve to one column. Default is None.</td>
+<td>Benchmark prices or index levels used to compute log returns for the Treynor and Information ratios. Must resolve to one column if provided. Default is None.</td>
 <td><code>None</code></td>
 </tr>
 <tr class="odd">
 <td>annualization_factor</td>
 <td>int</td>
-<td>The factor to annualize returns and volatility (e.g., 252 for daily data). Default is 252.</td>
+<td>Number of observation periods per year (e.g., 252 for daily trading data). Default is 252.</td>
 <td><code>252</code></td>
 </tr>
 <tr class="even">
@@ -561,7 +561,7 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 <ul>
 <li>Sharpe Ratio: Excess return over risk-free rate divided by volatility</li>
 <li>Sortino Ratio: Excess return over risk-free rate divided by downside deviation</li>
-<li>Treynor Ratio: Excess return over risk-free rate divided by beta (requires benchmark)</li>
+<li>Treynor Ratio: Mean periodic excess log return multiplied by <code>annualization_factor</code> and divided by beta. Undefined when beta or benchmark return variance is zero.</li>
 <li>Information Ratio: Excess return over benchmark divided by tracking error (requires benchmark)</li>
 <li>Omega Ratio: Ratio of gains to losses above/below a threshold</li>
 <li>Volatility: Annualized standard deviation of returns</li>
@@ -740,7 +740,7 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>risk_single.glimpse()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;: 2699 rows of 14 columns
+<pre><code>&lt;class 'pandas.DataFrame'&gt;: 2699 rows of 14 columns
 symbol:                              object            ['AAPL', 'AAPL',  ...
 date:                                datetime64[ns]    [Timestamp('2013- ...
 open:                                float64           [19.7792854309082 ...
@@ -776,18 +776,18 @@ adjusted_kurtosis_252:               float64           [nan, nan, nan, n ...</co
 Columns: 14
 $ symbol                                     &lt;str&gt; 'META', 'META', 'META', 'META', 'META', 'META', 'META', 'META', 'META', 'META'
 $ date                              &lt;datetime[ns]&gt; 2013-01-02 00:00:00, 2013-01-03 00:00:00, 2013-01-04 00:00:00, 2013-01-07 00:00:00, 2013-01-08 00:00:00, 2013-01-09 00:00:00, 2013-01-10 00:00:00, 2013-01-11 00:00:00, 2013-01-14 00:00:00, 2013-01-15 00:00:00
-$ open                                       &lt;f64&gt; 27.440000534057617, 27.8799991607666, 28.010000228881836, 28.690000534057617, 29.510000228881836, 29.670000076293945, 30.600000381469727, 31.280000686645508, 32.08000183105469, 30.63999938964844
+$ open                                       &lt;f64&gt; 27.440000534057617, 27.8799991607666, 28.010000228881836, 28.690000534057617, 29.510000228881836, 29.670000076293945, 30.600000381469727, 31.280000686645508, 32.08000183105469, 30.639999389648438
 $ high                                       &lt;f64&gt; 28.18000030517578, 28.469999313354492, 28.93000030517578, 29.790000915527344, 29.600000381469727, 30.600000381469727, 31.450000762939453, 31.959999084472656, 32.209999084472656, 31.709999084472656
-$ low                                        &lt;f64&gt; 27.420000076293945, 27.59000015258789, 27.829999923706055, 28.649999618530273, 28.86000061035156, 29.489999771118164, 30.280000686645508, 31.100000381469727, 30.6200008392334, 29.8799991607666
+$ low                                        &lt;f64&gt; 27.420000076293945, 27.59000015258789, 27.829999923706055, 28.649999618530273, 28.860000610351562, 29.489999771118164, 30.280000686645508, 31.100000381469727, 30.6200008392334, 29.8799991607666
 $ close                                      &lt;f64&gt; 28.0, 27.770000457763672, 28.760000228881836, 29.420000076293945, 29.059999465942383, 30.59000015258789, 31.299999237060547, 31.719999313354492, 30.950000762939453, 30.100000381469727
 $ volume                                     &lt;i64&gt; 69846400, 63140600, 72715400, 83781800, 45871300, 104787700, 95316400, 89598000, 98892800, 173242600
 $ adjusted                                   &lt;f64&gt; 28.0, 27.770000457763672, 28.760000228881836, 29.420000076293945, 29.059999465942383, 30.59000015258789, 31.299999237060547, 31.719999313354492, 30.950000762939453, 30.100000381469727
-$ adjusted_sharpe_ratio_60                   &lt;f64&gt; None, None, None, None, None, None, None, None, None, None
-$ adjusted_volatility_annualized_60          &lt;f64&gt; None, None, None, None, None, None, None, None, None, None
-$ adjusted_sortino_ratio_60                  &lt;f64&gt; None, None, None, None, None, None, None, None, None, None
-$ adjusted_omega_ratio_60                    &lt;f64&gt; None, None, None, None, None, None, None, None, None, None
-$ adjusted_skewness_60                       &lt;f64&gt; None, None, None, None, None, None, None, None, None, None
-$ adjusted_kurtosis_60                       &lt;f64&gt; None, None, None, None, None, None, None, None, None, None
+$ adjusted_sharpe_ratio_60                   &lt;f64&gt; null, null, null, null, null, null, null, null, null, null
+$ adjusted_volatility_annualized_60          &lt;f64&gt; null, null, null, null, null, null, null, null, null, null
+$ adjusted_sortino_ratio_60                  &lt;f64&gt; null, null, null, null, null, null, null, null, null, null
+$ adjusted_omega_ratio_60                    &lt;f64&gt; null, null, null, null, null, null, null, null, null, null
+$ adjusted_skewness_60                       &lt;f64&gt; null, null, null, null, null, null, null, null, null, null
+$ adjusted_kurtosis_60                       &lt;f64&gt; null, null, null, null, null, null, null, null, null, null
 </code></pre>
 </div>
 </div>
@@ -806,7 +806,7 @@ $ adjusted_kurtosis_60                       &lt;f64&gt; None, None, None, None,
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>risk_selected.glimpse()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;: 16194 rows of 11 columns
+<pre><code>&lt;class 'pandas.DataFrame'&gt;: 16194 rows of 11 columns
 symbol:                              object            ['META', 'META',  ...
 date:                                datetime64[ns]    [Timestamp('2013- ...
 open:                                float64           [27.4400005340576 ...
@@ -837,7 +837,7 @@ adjusted_volatility_annualized_252:  float64           [nan, nan, nan, n ...</co
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>selector_df.glimpse()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;: 16194 rows of 9 columns
+<pre><code>&lt;class 'pandas.DataFrame'&gt;: 16194 rows of 9 columns
 symbol:                    object            ['META', 'META', 'META', 'M ...
 date:                      datetime64[ns]    [Timestamp('2013-01-02 00:0 ...
 open:                      float64           [27.440000534057617, 27.879 ...

@@ -445,14 +445,14 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    reduce_memory<span class="op">=</span><span class="va">False</span>,</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    engine<span class="op">=</span><span class="st">'auto'</span>,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Calculate the Hurst Exponent on a rolling window for a financial time series. Used for detecting trends and mean-reversion.</p>
+<p>Estimate the rolling Hurst exponent from changes in closing prices.</p>
 <section id="parameters" class="level2 doc-section doc-section-parameters">
 <h2 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters">Parameters</h2>
 <table class="table">
 <colgroup>
-<col style="width: 7%">
+<col style="width: 8%">
 <col style="width: 24%">
-<col style="width: 61%">
+<col style="width: 60%">
 <col style="width: 6%">
 </colgroup>
 <thead>
@@ -485,7 +485,7 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 <tr class="even">
 <td>window</td>
 <td>Union[int, Tuple[int, int], List[int]]</td>
-<td>Size of the rolling window for Hurst Exponent calculation. Accepts int, tuple (start, end), or list. Default is 100.</td>
+<td>Number of closing prices per window. Accepts int, tuple (start, end), or list. Default is 100.</td>
 <td><code>100</code></td>
 </tr>
 <tr class="odd">
@@ -529,12 +529,9 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 </section>
 <section id="notes" class="level2 doc-section doc-section-notes">
 <h2 class="doc-section doc-section-notes anchored" data-anchor-id="notes">Notes</h2>
-<p>The Hurst Exponent measures the long-term memory of a time series:</p>
-<ul>
-<li>H &lt; 0.5: Mean-reverting behavior</li>
-<li>H ≈ 0.5: Random walk (no persistence)</li>
-<li>H &gt; 0.5: Trending or persistent behavior Computed using a simplified R/S analysis over rolling windows.</li>
-</ul>
+<p>Supply closing prices. Each window of W prices yields n = W - 1 first differences. The single-scale rescaled range estimate is log(R/S) / log(n), where R is the range of cumulative demeaned differences and S is the population standard deviation of the differences.</p>
+<p>Each group starts with W - 1 missing estimates. Windows with fewer than eight prices, nonfinite prices, or constant changes also yield missing values.</p>
+<p>Independent increments typically give estimates near 0.5. Larger values can suggest persistence and smaller values can suggest reversals. Finite windows can bias the estimate. Compare against simulated independent walks of the same length before interpreting a departure from 0.5.</p>
 <p>References:</p>
 <ul>
 <li>https://en.wikipedia.org/wiki/Hurst_exponent</li>
@@ -698,7 +695,7 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 </div>
 </div>
 <div class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Hurst exponent - single stock (pandas)</span></span>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare estimates from 99 and 199 price changes for one stock.</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>hurst_single <span class="op">=</span> (</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    df</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    .query(<span class="st">"symbol == 'AAPL'"</span>)</span>
@@ -711,7 +708,7 @@ gtag('config', '330861489', { 'anonymize_ip': true});
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>hurst_single.glimpse()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;: 2699 rows of 10 columns
+<pre><code>&lt;class 'pandas.DataFrame'&gt;: 2699 rows of 10 columns
 symbol:           object            ['AAPL', 'AAPL', 'AAPL', 'AAPL', 'AA ...
 date:             datetime64[ns]    [Timestamp('2013-01-02 00:00:00'), T ...
 open:             float64           [19.779285430908203, 19.567142486572 ...
@@ -738,7 +735,7 @@ close_hurst_200:  float64           [nan, nan, nan, nan, nan, nan, nan,  ...</co
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>hurst_grouped.glimpse()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;: 16194 rows of 9 columns
+<pre><code>&lt;class 'pandas.DataFrame'&gt;: 16194 rows of 9 columns
 symbol:           object            ['META', 'META', 'META', 'META', 'ME ...
 date:             datetime64[ns]    [Timestamp('2013-01-02 00:00:00'), T ...
 open:             float64           [27.440000534057617, 27.879999160766 ...
@@ -769,13 +766,13 @@ Columns: 10
 $ symbol                   &lt;str&gt; 'AAPL', 'AAPL', 'AAPL', 'AAPL', 'AAPL', 'AAPL', 'AAPL', 'AAPL', 'AAPL', 'AAPL'
 $ date            &lt;datetime[ns]&gt; 2013-01-02 00:00:00, 2013-01-03 00:00:00, 2013-01-04 00:00:00, 2013-01-07 00:00:00, 2013-01-08 00:00:00, 2013-01-09 00:00:00, 2013-01-10 00:00:00, 2013-01-11 00:00:00, 2013-01-14 00:00:00, 2013-01-15 00:00:00
 $ open                     &lt;f64&gt; 19.779285430908203, 19.567142486572266, 19.177499771118164, 18.64285659790039, 18.90035629272461, 18.66071319580078, 18.876785278320312, 18.60714340209961, 17.952856063842773, 17.796428680419922
-$ high                     &lt;f64&gt; 19.821428298950195, 19.63107109069824, 19.236785888671875, 18.9035701751709, 18.996070861816406, 18.750356674194336, 18.882856369018555, 18.761428833007812, 18.125, 17.82107162475586
-$ low                      &lt;f64&gt; 19.343929290771484, 19.321428298950195, 18.77964210510254, 18.399999618530273, 18.616071701049805, 18.428213119506836, 18.41142845153809, 18.53642845153809, 17.80392837524414, 17.26357078552246
-$ close                    &lt;f64&gt; 19.608213424682617, 19.36071395874023, 18.821428298950195, 18.71071434020996, 18.761070251464844, 18.467857360839844, 18.696786880493164, 18.582143783569336, 17.91964340209961, 17.354286193847656
+$ high                     &lt;f64&gt; 19.821428298950195, 19.631071090698242, 19.236785888671875, 18.9035701751709, 18.996070861816406, 18.750356674194336, 18.882856369018555, 18.761428833007812, 18.125, 17.82107162475586
+$ low                      &lt;f64&gt; 19.343929290771484, 19.321428298950195, 18.77964210510254, 18.399999618530273, 18.616071701049805, 18.428213119506836, 18.411428451538086, 18.536428451538086, 17.80392837524414, 17.26357078552246
+$ close                    &lt;f64&gt; 19.608213424682617, 19.360713958740234, 18.821428298950195, 18.71071434020996, 18.761070251464844, 18.467857360839844, 18.696786880493164, 18.582143783569336, 17.91964340209961, 17.354286193847656
 $ volume                   &lt;i64&gt; 560518000, 352965200, 594333600, 484156400, 458707200, 407604400, 601146000, 350506800, 734207600, 876772400
-$ adjusted                 &lt;f64&gt; 16.791179656982422, 16.579240798950195, 16.1174373626709, 16.02262306213379, 16.065746307373047, 15.814659118652344, 16.010698318481445, 15.912524223327637, 15.345203399658203, 14.86106777191162
-$ close_hurst_100          &lt;f64&gt; None, None, None, None, None, None, None, None, None, None
-$ close_hurst_200          &lt;f64&gt; None, None, None, None, None, None, None, None, None, None
+$ adjusted                 &lt;f64&gt; 16.791179656982422, 16.579240798950195, 16.1174373626709, 16.02262306213379, 16.065746307373047, 15.814659118652344, 16.010698318481445, 15.912524223327637, 15.345203399658203, 14.861067771911621
+$ close_hurst_100          &lt;f64&gt; null, null, null, null, null, null, null, null, null, null
+$ close_hurst_200          &lt;f64&gt; null, null, null, null, null, null, null, null, null, null
 </code></pre>
 </div>
 </div>
@@ -798,13 +795,13 @@ $ close_hurst_200          &lt;f64&gt; None, None, None, None, None, None, None,
 Columns: 9
 $ symbol                   &lt;str&gt; 'META', 'META', 'META', 'META', 'META', 'META', 'META', 'META', 'META', 'META'
 $ date            &lt;datetime[ns]&gt; 2013-01-02 00:00:00, 2013-01-03 00:00:00, 2013-01-04 00:00:00, 2013-01-07 00:00:00, 2013-01-08 00:00:00, 2013-01-09 00:00:00, 2013-01-10 00:00:00, 2013-01-11 00:00:00, 2013-01-14 00:00:00, 2013-01-15 00:00:00
-$ open                     &lt;f64&gt; 27.440000534057617, 27.8799991607666, 28.010000228881836, 28.690000534057617, 29.510000228881836, 29.670000076293945, 30.600000381469727, 31.280000686645508, 32.08000183105469, 30.63999938964844
+$ open                     &lt;f64&gt; 27.440000534057617, 27.8799991607666, 28.010000228881836, 28.690000534057617, 29.510000228881836, 29.670000076293945, 30.600000381469727, 31.280000686645508, 32.08000183105469, 30.639999389648438
 $ high                     &lt;f64&gt; 28.18000030517578, 28.469999313354492, 28.93000030517578, 29.790000915527344, 29.600000381469727, 30.600000381469727, 31.450000762939453, 31.959999084472656, 32.209999084472656, 31.709999084472656
-$ low                      &lt;f64&gt; 27.420000076293945, 27.59000015258789, 27.829999923706055, 28.649999618530273, 28.86000061035156, 29.489999771118164, 30.280000686645508, 31.100000381469727, 30.6200008392334, 29.8799991607666
+$ low                      &lt;f64&gt; 27.420000076293945, 27.59000015258789, 27.829999923706055, 28.649999618530273, 28.860000610351562, 29.489999771118164, 30.280000686645508, 31.100000381469727, 30.6200008392334, 29.8799991607666
 $ close                    &lt;f64&gt; 28.0, 27.770000457763672, 28.760000228881836, 29.420000076293945, 29.059999465942383, 30.59000015258789, 31.299999237060547, 31.719999313354492, 30.950000762939453, 30.100000381469727
 $ volume                   &lt;i64&gt; 69846400, 63140600, 72715400, 83781800, 45871300, 104787700, 95316400, 89598000, 98892800, 173242600
 $ adjusted                 &lt;f64&gt; 28.0, 27.770000457763672, 28.760000228881836, 29.420000076293945, 29.059999465942383, 30.59000015258789, 31.299999237060547, 31.719999313354492, 30.950000762939453, 30.100000381469727
-$ close_hurst_100          &lt;f64&gt; None, None, None, None, None, None, None, None, None, None
+$ close_hurst_100          &lt;f64&gt; null, null, null, null, null, null, null, null, null, null
 </code></pre>
 </div>
 </div>
@@ -823,7 +820,7 @@ $ close_hurst_100          &lt;f64&gt; None, None, None, None, None, None, None,
 <span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>selector_df.glimpse()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>&lt;class 'pandas.core.frame.DataFrame'&gt;: 16194 rows of 9 columns
+<pre><code>&lt;class 'pandas.DataFrame'&gt;: 16194 rows of 9 columns
 symbol:           object            ['META', 'META', 'META', 'META', 'ME ...
 date:             datetime64[ns]    [Timestamp('2013-01-02 00:00:00'), T ...
 open:             float64           [27.440000534057617, 27.879999160766 ...
