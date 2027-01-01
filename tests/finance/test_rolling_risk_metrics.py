@@ -1,3 +1,4 @@
+import numpy as np
 import pytest
 import pandas as pd
 import pytimetk as tk
@@ -164,3 +165,94 @@ def test_rolling_risk_metrics_supports_tidy_selectors(df):
         metrics=["sharpe_ratio"],
     )
     assert "adjusted_sharpe_ratio_63" in result.columns
+
+
+@pytest.fixture(params=["pandas", "polars", "cudf"])
+def treynor_engine(request):
+    if request.param == "cudf":
+        pytest.importorskip("cudf")
+    return request.param
+
+
+def _prices(log_returns):
+    return 100 * np.exp(np.r_[0.0, np.cumsum(log_returns)])
+
+
+@pytest.mark.parametrize("grouped", [False, True])
+@pytest.mark.parametrize("factor,rate", [(252, 0.0), (12, 0.002)])
+def test_treynor_annualization(treynor_engine, grouped, factor, rate):
+    # Every full window has zero mean benchmark return and a known beta.
+    benchmark = np.tile([-0.01, 0.01], 127)
+    assets = [("A", 0.01, 2.0), ("B", 0.003, -0.5)]
+    if not grouped:
+        assets = assets[:1]
+    frames = [
+        pd.DataFrame(
+            {
+                "symbol": symbol,
+                "date": pd.date_range("2024-01-01", periods=len(benchmark) + 1),
+                "close": _prices(drift + beta * benchmark),
+                "benchmark": _prices(benchmark),
+            }
+        )
+        for symbol, drift, beta in assets
+    ]
+    data = (
+        pd.concat(frames, ignore_index=True).groupby("symbol") if grouped else frames[0]
+    )
+    result = data.augment_rolling_risk_metrics(
+        date_column="date",
+        close_column="close",
+        benchmark_column="benchmark",
+        window=252,
+        risk_free_rate=rate,
+        annualization_factor=factor,
+        metrics=[
+            "treynor_ratio",
+            "volatility_annualized",
+            "sharpe_ratio",
+            "sortino_ratio",
+        ],
+        engine=treynor_engine,
+    )
+    for symbol, drift, beta in assets:
+        full = result.loc[result["symbol"] == symbol].iloc[252:]
+        assert len(full) == 3
+        returns = drift + beta * benchmark[:252]
+        std = np.std(returns, ddof=1)
+        downside = np.sqrt(np.mean(np.minimum(returns, 0) ** 2))
+        np.testing.assert_allclose(
+            full["close_treynor_ratio_252"], factor * (drift - rate) / beta
+        )
+        np.testing.assert_allclose(
+            full["close_volatility_annualized_252"],
+            std * np.sqrt(factor),
+        )
+        np.testing.assert_allclose(
+            full["close_sharpe_ratio_252"], (drift - rate) / std * np.sqrt(factor)
+        )
+        np.testing.assert_allclose(
+            full["close_sortino_ratio_252"], (drift - rate) / downside * np.sqrt(factor)
+        )
+
+
+@pytest.mark.parametrize("constant", ["close", "benchmark"])
+def test_treynor_undefined_for_zero_beta_or_variance(treynor_engine, constant):
+    data = pd.DataFrame(
+        {
+            "date": pd.date_range("2024-01-01", periods=9),
+            "close": [100, 102, 101] * 3,
+            "benchmark": [100, 99, 101] * 3,
+        }
+    )
+    data[constant] = 100.0
+    result = data.augment_rolling_risk_metrics(
+        date_column="date",
+        close_column="close",
+        benchmark_column="benchmark",
+        window=4,
+        risk_free_rate=0.002,
+        metrics=["treynor_ratio"],
+        engine=treynor_engine,
+    )
+    assert result["close_treynor_ratio_4"].isna().all()

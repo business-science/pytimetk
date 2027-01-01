@@ -74,13 +74,13 @@ def augment_rolling_risk_metrics(
     window : int, optional
         The rolling window size for calculations (e.g., 252 for annual). Default is 252.
     risk_free_rate : float, optional
-        The assumed risk-free rate (e.g., 0.0 for 0%). Default is 0.0.
+        Risk-free log return per observation period. Default is 0.0.
     benchmark_column : str, ColumnSelector, or None, optional
-        Column containing benchmark returns (e.g., market index) for Treynor
-        and Information Ratios. If provided it must resolve to one column.
+        Benchmark prices or index levels used to compute log returns for the
+        Treynor and Information ratios. Must resolve to one column if provided.
         Default is None.
     annualization_factor : int, optional
-        The factor to annualize returns and volatility (e.g., 252 for daily data). Default is 252.
+        Number of observation periods per year (e.g., 252 for daily trading data). Default is 252.
     metrics : List[str] or None, optional
         The list of risk metrics to calculate. Choose from: 'sharpe_ratio', 'sortino_ratio',
         'treynor_ratio', 'information_ratio', 'omega_ratio', 'volatility_annualized',
@@ -109,7 +109,9 @@ def augment_rolling_risk_metrics(
 
     - Sharpe Ratio: Excess return over risk-free rate divided by volatility
     - Sortino Ratio: Excess return over risk-free rate divided by downside deviation
-    - Treynor Ratio: Excess return over risk-free rate divided by beta (requires benchmark)
+    - Treynor Ratio: Mean periodic excess log return multiplied by
+      `annualization_factor` and divided by beta. Undefined when beta or
+      benchmark return variance is zero.
     - Information Ratio: Excess return over benchmark divided by tracking error (requires benchmark)
     - Omega Ratio: Ratio of gains to losses above/below a threshold
     - Volatility: Annualized standard deviation of returns
@@ -479,9 +481,11 @@ def _augment_rolling_risk_metrics_pandas(
                 )
                 covariance = mean_product - (mean_ret * benchmark_mean)
                 benchmark_variance = mean_benchmark_squared - benchmark_mean.pow(2)
-                beta = covariance / benchmark_variance.replace(0, np.nan)
+                beta = covariance / benchmark_variance.where(benchmark_variance > 0)
                 df[f"{col}_treynor_ratio_{w}"] = (
-                    (mean_ret - risk_free_rate) / beta * annualization
+                    (mean_ret - risk_free_rate)
+                    / beta.replace(0, np.nan)
+                    * annualization_factor
                 )
 
             if "information_ratio" in metrics:
@@ -804,11 +808,9 @@ def _augment_rolling_risk_metrics_cudf_dataframe(
             cov = (sum_ret_bench / count) - (mean_ret * bench_mean)
             bench_var = (sum_bench_sq / count) - bench_mean.pow(2)
             beta = cov / bench_var
-            beta = beta.where(bench_var != 0, np.nan)
+            beta = beta.where((bench_var > 0) & (beta != 0), np.nan)
             if "treynor_ratio" in metrics:
-                treynor = ((mean_ret - risk_free_rate) / beta) * np.sqrt(
-                    annualization_factor
-                )
+                treynor = (mean_ret - risk_free_rate) / beta * annualization_factor
                 df_sorted[f"{close_column}_treynor_ratio_{w}"] = treynor
             if "information_ratio" in metrics:
                 info = (mean_ret - bench_mean) / diff_std
@@ -1004,11 +1006,11 @@ def _augment_rolling_risk_metrics_polars(
                 benchmark_variance = mean_benchmark_squared - benchmark_mean**2
                 beta = covariance / benchmark_variance
                 exprs.append(
-                    pl.when(benchmark_variance != 0)
+                    pl.when((benchmark_variance > 0) & (beta != 0))
                     .then(
                         (mean_ret - risk_free_rate)
                         / beta
-                        * pl.lit(np.sqrt(annualization_factor))
+                        * pl.lit(annualization_factor)
                     )
                     .otherwise(None)
                     .alias(f"{col}_treynor_ratio_{w}")
