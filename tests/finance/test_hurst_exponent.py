@@ -2,6 +2,7 @@
 
 import re
 import pytest
+import numpy as np
 import pandas as pd
 import pytimetk as tk
 import os
@@ -179,3 +180,84 @@ def test_hurst_exponent_supports_tidy_selectors(df):
         window=100,
     )
     assert any(col.startswith("close_hurst") for col in result.columns)
+
+
+@pytest.fixture(params=["pandas", "polars", "cudf"])
+def hurst_engine(request):
+    if request.param == "cudf":
+        pytest.importorskip("cudf")
+    return request.param
+
+
+def test_hurst_price_processes(hurst_engine):
+    # Compare ensembles, since a single independent walk can easily exceed 0.5.
+    rng = np.random.default_rng(325)
+    n_paths, window = 64, 300
+    noise = rng.standard_normal((n_paths, window))
+    persistent = noise.copy()
+    reverting = noise.copy()
+    for i in range(1, window):
+        persistent[:, i] += 0.85 * persistent[:, i - 1]
+        reverting[:, i] += 0.5 * reverting[:, i - 1]
+
+    # Integrate the independent and persistent increments once. The stationary
+    # AR(1) process already represents deviations from the mean price.
+    prices = 100 + np.vstack(
+        [noise.cumsum(axis=1), persistent.cumsum(axis=1), reverting]
+    )
+    frame = pd.DataFrame(
+        {
+            "path": np.repeat(np.arange(len(prices)), window),
+            "date": np.tile(pd.date_range("2020-01-01", periods=window), len(prices)),
+            "close": prices.ravel(),
+        }
+    )
+    result = frame.groupby("path").augment_hurst_exponent(
+        "date", "close", window=window, engine=hurst_engine
+    )
+    estimates = result["close_hurst_300"].to_numpy().reshape(-1, window)
+    assert np.isnan(estimates[:, :-1]).all()
+    assert np.isfinite(estimates[:, -1]).all()
+    independent, trending, reverting = estimates[:, -1].reshape(3, n_paths).mean(axis=1)
+    assert 0.45 < independent < 0.56
+    assert trending > independent + 0.1
+    assert reverting < independent - 0.1
+
+
+def test_hurst_window_boundaries_and_missing_prices(hurst_engine):
+    # Eight changes (+1 four times, then -1 four times) give R=4 and S=1.
+    prices = [0, 1, 2, 3, 4, 3, 2, 1, 0]
+    values = prices + [np.nan] + prices
+    frame = pd.DataFrame(
+        {
+            "date": pd.date_range("2025-01-01", periods=len(values)),
+            "close": values,
+            "symbol": "A",
+        }
+    )
+    grouped = pd.concat(
+        [
+            frame,
+            frame.assign(symbol="B", close=10),
+            frame.assign(symbol="C", close=range(len(values))),
+        ],
+        ignore_index=True,
+    ).groupby("symbol")
+    result = grouped.augment_hurst_exponent(
+        "date", "close", window=9, engine=hurst_engine
+    )
+    expected = np.full(len(result), np.nan)
+    expected[[8, 18]] = 2 / 3
+    np.testing.assert_allclose(result["close_hurst_9"], expected)
+
+
+@pytest.mark.parametrize("engine", ["pandas", "polars"])
+def test_hurst_integer_prices(engine):
+    frame = pd.DataFrame(
+        {
+            "date": pd.date_range("2025-01-01", periods=9),
+            "close": [0, 1, 2, 3, 4, 3, 2, 1, 0],
+        }
+    )
+    result = frame.augment_hurst_exponent("date", "close", window=9, engine=engine)
+    assert result["close_hurst_9"].iloc[-1] == pytest.approx(2 / 3)

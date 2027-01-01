@@ -47,7 +47,7 @@ def augment_hurst_exponent(
     reduce_memory: bool = False,
     engine: Optional[str] = "auto",
 ) -> Union[pd.DataFrame, pl.DataFrame]:
-    """Calculate the Hurst Exponent on a rolling window for a financial time series. Used for detecting trends and mean-reversion.
+    """Estimate the rolling Hurst exponent from changes in closing prices.
 
     Parameters
     ----------
@@ -60,7 +60,7 @@ def augment_hurst_exponent(
         Column(s) with closing prices to calculate the Hurst Exponent. Must
         resolve to a single column.
     window : Union[int, Tuple[int, int], List[int]], optional
-        Size of the rolling window for Hurst Exponent calculation. Accepts int, tuple (start, end), or list. Default is 100.
+        Number of closing prices per window. Accepts int, tuple (start, end), or list. Default is 100.
     reduce_memory : bool, optional
         If True, reduces memory usage before calculation. Default is False.
     engine : {"auto", "pandas", "polars"}, optional
@@ -75,12 +75,18 @@ def augment_hurst_exponent(
 
     Notes
     -----
-    The Hurst Exponent measures the long-term memory of a time series:
+    Supply closing prices. Each window of W prices yields n = W - 1 first
+    differences. The single-scale rescaled range estimate is log(R/S) / log(n),
+    where R is the range of cumulative demeaned differences and S is the
+    population standard deviation of the differences.
 
-    - H < 0.5: Mean-reverting behavior
-    - H ≈ 0.5: Random walk (no persistence)
-    - H > 0.5: Trending or persistent behavior
-    Computed using a simplified R/S analysis over rolling windows.
+    Each group starts with W - 1 missing estimates. Windows with fewer than
+    eight prices, nonfinite prices, or constant changes also yield missing values.
+
+    Independent increments typically give estimates near 0.5. Larger values
+    can suggest persistence and smaller values can suggest reversals. Finite
+    windows can bias the estimate. Compare against simulated independent walks
+    of the same length before interpreting a departure from 0.5.
 
     References:
 
@@ -99,7 +105,7 @@ def augment_hurst_exponent(
     ```
 
     ```{python}
-    # Hurst exponent - single stock (pandas)
+    # Compare estimates from 99 and 199 price changes for one stock.
     hurst_single = (
         df
         .query("symbol == 'AAPL'")
@@ -264,23 +270,23 @@ def augment_hurst_exponent(
 
 
 def _hurst_from_array(values: np.ndarray, min_size: int = 8) -> float:
-    if values.size < min_size or np.all(values == values[0]):
+    """Estimate single-scale rescaled range from changes within a price window."""
+    if values.size < min_size or not np.isfinite(values).all():
         return np.nan
 
-    mean = np.mean(values)
-    centered = values - mean
-    cumulative = np.cumsum(centered)
-    r = cumulative.max() - cumulative.min()
-    s = np.std(values)
+    # Difference inside the window so no change crosses a window or group boundary.
+    changes = np.diff(values)
+    if np.all(changes == changes[0]):
+        return np.nan
 
+    cumulative = np.cumsum(changes - changes.mean())
+    r = np.ptp(cumulative)
+    s = changes.std()
     if s == 0 or r == 0:
         return np.nan
 
-    rs = r / s
-    hurst = np.log(rs) / np.log(len(values))
-    if hurst < 0 or hurst > 1:
-        return np.nan
-    return float(hurst)
+    hurst = np.log(r / s) / np.log(changes.size)
+    return float(hurst) if 0 <= hurst <= 1 else np.nan
 
 
 def _augment_hurst_exponent_pandas(
@@ -316,7 +322,7 @@ def _augment_hurst_exponent_pandas(
             df[f"{col}_hurst_{window}"] = (
                 df[col]
                 .rolling(window=window, min_periods=window)
-                .apply(lambda x: _hurst_from_array(x), raw=True)
+                .apply(_hurst_from_array, raw=True)
             )
 
     return df
@@ -353,7 +359,7 @@ def _augment_hurst_exponent_cudf_dataframe(
     for window in windows:
         result_series = cudf.Series(np.nan, index=df_sorted.index, dtype="float64")
         for _, group_df in groups:
-            values = group_df[close_column].to_numpy()
+            values = group_df[close_column].to_numpy(na_value=np.nan)
             hurst_values = np.full(len(values), np.nan, dtype="float64")
             for idx in range(window - 1, len(values)):
                 window_slice = values[idx - window + 1 : idx + 1]
@@ -387,25 +393,8 @@ def _augment_hurst_exponent_polars(
 
     col = close_column
 
-    def hurst_udf(series):
-        """User-defined function for Hurst Exponent in Polars."""
-        series = series.to_numpy()
-        n = len(series)
-        if n < 8 or np.all(series == series[0]):  # Minimum size or constant
-            return np.nan
-
-        mean = np.mean(series)
-        y = series - mean
-        z = np.cumsum(y)
-        r = np.max(z) - np.min(z)
-        s = np.std(series)
-
-        if s == 0 or r == 0:
-            return np.nan
-
-        rs = r / s
-        h = np.log(rs) / np.log(n)
-        return h if 0 <= h <= 1 else np.nan
+    def hurst_udf(series: pl.Series) -> float:
+        return _hurst_from_array(series.to_numpy())
 
     def _maybe_over(expr: pl.Expr) -> pl.Expr:
         if resolved_groups:
@@ -419,7 +408,9 @@ def _augment_hurst_exponent_polars(
             {"window_size": window, "min_samples": window}
         )
         expr = _maybe_over(
-            pl.col(col).rolling_map(
+            pl.col(col)
+            .cast(pl.Float64)
+            .rolling_map(
                 hurst_udf,
                 **rolling_kwargs,
             )

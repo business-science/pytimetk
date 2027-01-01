@@ -11,7 +11,7 @@ augment_hurst_exponent(
 )
 ```
 
-Calculate the Hurst Exponent on a rolling window for a financial time series. Used for detecting trends and mean-reversion.
+Estimate the rolling Hurst exponent from changes in closing prices.
 
 ## Parameters {.doc-section .doc-section-parameters}
 
@@ -20,7 +20,7 @@ Calculate the Hurst Exponent on a rolling window for a financial time series. Us
 | data          | DataFrame or GroupBy(pandas or polars)       | Input time-series data. Grouped inputs are processed per group before the exponent is appended.                      | _required_ |
 | date_column   | str or ColumnSelector                        | Column name or selector containing dates or timestamps.                                                              | _required_ |
 | close_column  | str, ColumnSelector, or list                 | Column(s) with closing prices to calculate the Hurst Exponent. Must resolve to a single column.                      | _required_ |
-| window        | Union\[int, Tuple\[int, int\], List\[int\]\] | Size of the rolling window for Hurst Exponent calculation. Accepts int, tuple (start, end), or list. Default is 100. | `100`      |
+| window        | Union\[int, Tuple\[int, int\], List\[int\]\] | Number of closing prices per window. Accepts int, tuple (start, end), or list. Default is 100. | `100`      |
 | reduce_memory | bool                                         | If True, reduces memory usage before calculation. Default is False.                                                  | `False`    |
 | engine        | (auto, pandas, polars)                       | Execution engine. ``"auto"`` (default) infers the backend from the input data while allowing explicit overrides.     | `"auto"`   |
 
@@ -32,12 +32,18 @@ Calculate the Hurst Exponent on a rolling window for a financial time series. Us
 
 ## Notes {.doc-section .doc-section-notes}
 
-The Hurst Exponent measures the long-term memory of a time series:
+Supply closing prices. Each window of W prices yields n = W - 1 first
+differences. The single-scale rescaled range estimate is log(R/S) / log(n),
+where R is the range of cumulative demeaned differences and S is the
+population standard deviation of the differences.
 
-- H < 0.5: Mean-reverting behavior
-- H ≈ 0.5: Random walk (no persistence)
-- H > 0.5: Trending or persistent behavior
-Computed using a simplified R/S analysis over rolling windows.
+Each group starts with W - 1 missing estimates. Windows with fewer than
+eight prices, nonfinite prices, or constant changes also yield missing values.
+
+Independent increments typically give estimates near 0.5. Larger values
+can suggest persistence and smaller values can suggest reversals. Finite
+windows can bias the estimate. Compare against simulated independent walks
+of the same length before interpreting a departure from 0.5.
 
 References:
 
@@ -56,7 +62,7 @@ df
 ```
 
 ```{python}
-# Hurst exponent - single stock (pandas)
+# Compare estimates from 99 and 199 price changes for one stock.
 hurst_single = (
     df
     .query("symbol == 'AAPL'")
