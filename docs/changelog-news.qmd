@@ -6,6 +6,50 @@ toc-depth: 3
 number-sections: false
 ---
 
+# pytimetk 2.5.4
+
+_Released January 1, 2027 — [GitHub release](https://github.com/business-science/pytimetk/releases/tag/v2.5.4)_
+
+## Overview
+
+This patch corrects four financial calculations and improves compatibility
+with pandas 3 and timebasedcv 0.4. Public function signatures are unchanged.
+If you use these indicators in a model or backtest, recompute historical
+features before comparing results across versions.
+
+## Financial calculations
+
+- `augment_hurst_exponent()` now uses changes between consecutive closing
+  prices within each window. On 128 simulated random walks, the mean estimate
+  fell from 0.831 to 0.522. A single estimate above 0.5 can still occur by
+  chance. Polars also preserves fractional estimates for integer prices
+  ([#325](https://github.com/business-science/pytimetk/issues/325)).
+- `augment_rolling_risk_metrics()` now annualizes the Treynor ratio with
+  the full number of periods per year. With 252 periods, nonzero results
+  are about 15.87 times their previous values. Supply benchmark prices or
+  index levels and a risk-free log return per period. Zero beta or zero
+  benchmark variance yields a missing ratio. Sharpe, Sortino, and volatility
+  retain square-root scaling
+  ([#326](https://github.com/business-science/pytimetk/pull/326)).
+- `augment_drawdown()` returns a missing percentage when the running peak
+  is zero. Absolute drawdown remains available
+  ([#327](https://github.com/business-science/pytimetk/pull/327)).
+- `augment_roc()` preserves missing endpoint prices in pandas and returns
+  a missing rate when the denominator is zero. Prices between the endpoints
+  do not affect the result
+  ([#328](https://github.com/business-science/pytimetk/pull/328)).
+
+## Compatibility
+
+- `binarize()` respects `thresh_infreq` for infrequent categories under
+  pandas 3, including numeric categories
+  ([#329](https://github.com/business-science/pytimetk/issues/329)).
+- Time-series cross-validation supports timebasedcv 0.3 and 0.4 without
+  importing private types
+  ([#330](https://github.com/business-science/pytimetk/issues/330)).
+
+[Full 2.5.4 changelog](https://github.com/business-science/pytimetk/compare/v2.5.3...v2.5.4)
+
 # pytimetk 2.5.3
 
 _Released October 16, 2026 — [GitHub release](https://github.com/business-science/pytimetk/releases/tag/v2.5.3)_
