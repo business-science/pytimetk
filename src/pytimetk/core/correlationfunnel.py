@@ -493,7 +493,10 @@ def create_recipe(data, n_bins, thresh_infreq, name_infreq, one_hot):
         for col in data.select_dtypes(include=["object", "category"]).columns:
             value_counts = data[col].value_counts(normalize=True)
             infrequent_values = value_counts[value_counts < thresh_infreq].index
-            data[col].replace(infrequent_values, name_infreq, inplace=True)
+            if not infrequent_values.empty:
+                # Numeric categories may not include the new label.
+                values = data[col].astype(object)
+                data[col] = values.mask(values.isin(infrequent_values), name_infreq)
 
         # Convert categorical and binned features to binary features (one-hot encoding)
         recipe = pd.get_dummies(data, prefix_sep="__")
