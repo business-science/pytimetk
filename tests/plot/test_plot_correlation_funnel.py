@@ -1,5 +1,6 @@
 import pandas as pd
 import polars as pl
+from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.collections import LineCollection
 
 # noqa: F401
@@ -52,7 +53,9 @@ def test_plot_correlation_funnel_plotnine_dense_labels_do_not_overlap():
     original = df.copy(deep=True)
 
     figure = plot_correlation_funnel(df, engine="plotnine", height=500).draw()
-    renderer = figure.canvas.get_renderer()
+    canvas = FigureCanvasAgg(figure)
+    canvas.draw()
+    renderer = canvas.get_renderer()
     labels = [
         text for text in figure.axes[0].texts if text.get_text() in set(df["bin"])
     ]
