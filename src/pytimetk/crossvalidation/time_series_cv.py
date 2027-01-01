@@ -5,14 +5,10 @@ import plotly.graph_objects as go
 
 from sklearn.model_selection import BaseCrossValidator
 
-from timebasedcv import TimeBasedSplit
-from timebasedcv.splitstate import SplitState
-from timebasedcv.utils._types import ModeType
-from timebasedcv.utils._types import TensorLike
-from timebasedcv.utils._types import NullableDatetime
-from timebasedcv.utils._types import SeriesLike
-from timebasedcv.utils._types import DateTimeLike
+from timebasedcv import SplitState, TimeBasedSplit
 
+from datetime import date
+from typing import Literal
 from typing import Generator
 from typing import Tuple
 from typing import TypeVar
@@ -21,7 +17,9 @@ from typing import Optional
 
 from pytimetk.plot.theme import palette_timetk
 
-TL = TypeVar("TL", bound=TensorLike)
+TL = TypeVar("TL")
+ModeType = Literal["forward", "backward"]
+TimeSeries = Union[pd.Series, pd.Index, np.ndarray]
 
 
 class TimeSeriesCV(TimeBasedSplit):
@@ -48,6 +46,8 @@ class TimeSeriesCV(TimeBasedSplit):
         The type of window to use, either "rolling" or "expanding".
     mode: ModeType, optional
         The mode to use for cross-validation. Default is 'backward'.
+        In backward mode, timebasedcv 0.4 includes the final timestamp in the
+        first forecast window. Version 0.3 treats it as an exclusive boundary.
     split_limit: int, optional
         The maximum number of splits to return. If not provided, all splits are returned.
 
@@ -167,9 +167,9 @@ class TimeSeriesCV(TimeBasedSplit):
     def split(
         self,
         *arrays: TL,
-        time_series: SeriesLike[DateTimeLike] = None,
-        start_dt: NullableDatetime = None,
-        end_dt: NullableDatetime = None,
+        time_series: Optional[TimeSeries] = None,
+        start_dt: Optional[date] = None,
+        end_dt: Optional[date] = None,
         return_splitstate: bool = False,
     ) -> Generator[
         Union[Tuple[TL, ...], Tuple[Tuple[TL, ...], SplitState]], None, None
@@ -224,7 +224,7 @@ class TimeSeriesCV(TimeBasedSplit):
         else:
             yield from split_generator
 
-    def glimpse(self, *arrays: TL, time_series: SeriesLike[DateTimeLike] = None):
+    def glimpse(self, *arrays: TL, time_series: Optional[TimeSeries] = None):
         """Prints summary information about the splits, focusing on the first two arrays.
 
         Arguments:
