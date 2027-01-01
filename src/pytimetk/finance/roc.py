@@ -86,10 +86,10 @@ def augment_roc(
 
         ROC = (Value_t - Value_{t-period}) / Value_{t-period}
 
-    When ``start_index`` is non-zero the numerator is taken from
-    ``Value_{t-start_index}`` instead of the current value. The implementation
-    safeguards against division by zero by returning ``NaN`` whenever the
-    denominator is zero.
+    With a nonzero ``start_index``, the calculation uses ``Value_{t-start_index}``
+    in place of ``Value_t``. ROC is missing when either endpoint is missing or
+    the denominator is zero. Missing prices between the endpoints do not
+    affect the result.
 
     Examples
     --------
@@ -282,39 +282,22 @@ def _augment_roc_pandas(
 ) -> pd.DataFrame:
     if isinstance(data, pd.DataFrame):
         df = data.copy(deep=False)
-        for col in close_columns:
-            for period in periods:
-                df[_roc_column(col, start_index, period)] = _roc_pandas_series(
-                    df[col], period, start_index
-                )
-        return df
+        source = df
+    elif isinstance(data, pd.core.groupby.generic.DataFrameGroupBy):
+        df = resolve_pandas_groupby_frame(data).copy(deep=False)
+        source = df.groupby(data.grouper.names)
+    else:
+        raise TypeError("Unsupported data type passed to _augment_roc_pandas.")
 
-    if isinstance(data, pd.core.groupby.generic.DataFrameGroupBy):
-        group_names = data.grouper.names
-        base_df = resolve_pandas_groupby_frame(data).copy(deep=False)
-        grouped = base_df.groupby(group_names)
-
-        for col in close_columns:
-            grouped_col = grouped[col]
-            for period in periods:
-                numerator = (
-                    base_df[col] if start_index == 0 else grouped_col.shift(start_index)
-                )
-                denominator = grouped_col.shift(period)
-                result = (numerator / denominator) - 1
-                result = result.where(denominator != 0)
-                base_df[_roc_column(col, start_index, period)] = result
-        return base_df
-
-    raise TypeError("Unsupported data type passed to _augment_roc_pandas.")
-
-
-def _roc_pandas_series(series: pd.Series, period: int, start_index: int) -> pd.Series:
-    if start_index == 0:
-        return series.pct_change(period)
-    numerator = series.shift(start_index)
-    denominator = series.shift(period)
-    return (numerator / denominator) - 1
+    for col in close_columns:
+        series = source[col]
+        numerator = df[col] if start_index == 0 else series.shift(start_index)
+        for period in periods:
+            denominator = series.shift(period)
+            df[_roc_column(col, start_index, period)] = (
+                numerator / denominator.where(denominator != 0) - 1
+            )
+    return df
 
 
 def _augment_roc_polars(

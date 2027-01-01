@@ -38,10 +38,10 @@ Rate of change is defined as ::
 
     ROC = (Value_t - Value_{t-period}) / Value_{t-period}
 
-When ``start_index`` is non-zero the numerator is taken from
-``Value_{t-start_index}`` instead of the current value. The implementation
-safeguards against division by zero by returning ``NaN`` whenever the
-denominator is zero.
+With a nonzero ``start_index``, the calculation uses ``Value_{t-start_index}``
+in place of ``Value_t``. ROC is missing when either endpoint is missing or
+the denominator is zero. Missing prices between the endpoints do not
+affect the result.
 
 ## Examples {.doc-section .doc-section-examples}
 
