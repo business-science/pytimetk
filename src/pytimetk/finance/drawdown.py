@@ -71,7 +71,7 @@ def augment_drawdown(
 
         - ``{close_column}_peak``
         - ``{close_column}_drawdown``
-        - ``{close_column}_drawdown_pct``
+        - ``{close_column}_drawdown_pct`` (missing when the running peak is zero)
 
         The return type matches the input backend.
 
@@ -227,7 +227,7 @@ def _augment_drawdown_cudf_dataframe(
     if cudf is None:  # pragma: no cover - optional dependency
         raise ImportError("cudf is required to execute the cudf drawdown backend.")
 
-    sort_columns: List[str] = [date_column]
+    sort_columns: list[str] = [date_column]
     if group_columns:
         sort_columns = list(group_columns) + sort_columns
 
@@ -260,27 +260,19 @@ def _augment_drawdown_pandas(
 
     if isinstance(data, pd.DataFrame):
         df = data.copy(deep=False)
-        col = close_column
-
-        # Calculate running peak, drawdown, and drawdown percentage
-        df[f"{col}_peak"] = df[col].cummax()
-        df[f"{col}_drawdown"] = df[col] - df[f"{col}_peak"]
-        df[f"{col}_drawdown_pct"] = df[f"{col}_drawdown"] / df[f"{col}_peak"]
-
-        return df
-
-    if isinstance(data, pd.core.groupby.generic.DataFrameGroupBy):
+        peak = df[close_column].cummax()
+    elif isinstance(data, pd.core.groupby.generic.DataFrameGroupBy):
         group_names = list(data.grouper.names)
         df = resolve_pandas_groupby_frame(data).copy(deep=False)
-        col = close_column
+        peak = df.groupby(group_names)[close_column].cummax()
+    else:
+        raise TypeError("Unsupported data type passed to _augment_drawdown_pandas.")
 
-        df[f"{col}_peak"] = df.groupby(group_names)[col].cummax()
-        df[f"{col}_drawdown"] = df[col] - df[f"{col}_peak"]
-        df[f"{col}_drawdown_pct"] = df[f"{col}_drawdown"] / df[f"{col}_peak"]
-
-        return df
-
-    raise TypeError("Unsupported data type passed to _augment_drawdown_pandas.")
+    drawdown = df[close_column] - peak
+    df[f"{close_column}_peak"] = peak
+    df[f"{close_column}_drawdown"] = drawdown
+    df[f"{close_column}_drawdown_pct"] = drawdown / peak.where(peak != 0)
+    return df
 
 
 def _augment_drawdown_polars(
@@ -312,10 +304,11 @@ def _augment_drawdown_polars(
             f"{close_column}_drawdown"
         )
     )
+    peak = pl.col(f"{close_column}_peak")
     result = result.with_columns(
-        (
-            pl.col(f"{close_column}_drawdown") / pl.col(f"{close_column}_peak")
-        ).alias(f"{close_column}_drawdown_pct")
+        (pl.col(f"{close_column}_drawdown") / pl.when(peak != 0).then(peak)).alias(
+            f"{close_column}_drawdown_pct"
+        )
     ).sort(row_col)
 
     if generated:

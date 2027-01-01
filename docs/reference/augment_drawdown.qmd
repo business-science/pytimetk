@@ -26,7 +26,7 @@ Calculate running drawdown statistics for pandas or polars data.
 
 | Name   | Type      | Description                                                                                                                                                                           |
 |--------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|        | DataFrame | DataFrame with the following columns appended:  - ``{close_column}_peak`` - ``{close_column}_drawdown`` - ``{close_column}_drawdown_pct``  The return type matches the input backend. |
+|        | DataFrame | DataFrame with the following columns appended:  - ``{close_column}_peak`` - ``{close_column}_drawdown`` - ``{close_column}_drawdown_pct`` (missing when the running peak is zero)  The return type matches the input backend. |
 
 ## Notes {.doc-section .doc-section-notes}
 
