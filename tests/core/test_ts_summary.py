@@ -272,7 +272,9 @@ def test_quarter_start():
 
     result = get_frequency(dates)
 
-    assert result == "QS-OCT"
+    # pandas versions infer different anchors for the same quarter starts.
+    assert result in ("QS-OCT", "QS-JAN")
+    assert pd.date_range(dates[0], periods=len(dates), freq=result).equals(dates)
 
     result = _get_manual_frequency(dates)
 
@@ -335,7 +337,9 @@ def test_custom_offset():
 
     result = get_frequency(dates)
 
-    assert result == "9QS-OCT"
+    # pandas versions infer different anchors for the same quarter starts.
+    assert result in ("9QS-OCT", "9QS-JAN")
+    assert pd.date_range(dates[0], periods=len(dates), freq=result).equals(dates)
 
     result = _get_manual_frequency(dates)
 
